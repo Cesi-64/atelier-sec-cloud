@@ -1,0 +1,6 @@
+// INF250 · Atelier 4 · Détection : suppression d'un paramètre de diagnostic
+// Un attaquant coupe la journalisation avant d'agir (évasion des défenses).
+AzureActivity
+| where OperationNameValue =~ "MICROSOFT.INSIGHTS/DIAGNOSTICSETTINGS/DELETE"
+| where ActivityStatusValue in~ ("Success", "Succeeded")
+| project TimeGenerated, Caller, CallerIpAddress, _ResourceId

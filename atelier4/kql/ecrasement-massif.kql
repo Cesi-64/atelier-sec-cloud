@@ -1,0 +1,10 @@
+// INF250 · Atelier 4 · Exercice : détecter un « chiffrement » (écrasements en série)
+// Question : pourquoi cette requête se déclenche-t-elle aussi lors du dépôt initial
+// des 20 factures ? Comment réduire ce faux positif ?
+StorageBlobLogs
+| where OperationName == "PutBlob" and StatusText == "Success"
+| extend IPClient = tostring(split(CallerIpAddress, ":")[0]),
+         Compte = coalesce(RequesterUpn, RequesterObjectId, AuthenticationType)
+| summarize Ecritures = count(), Fichiers = make_set(ObjectKey, 20)
+    by IPClient, Compte, AccountName, bin(TimeGenerated, 5m)
+| where Ecritures >= 5

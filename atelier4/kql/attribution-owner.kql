@@ -1,0 +1,9 @@
+// INF250 · Atelier 4 · Détection : attribution d'un rôle sur l'abonnement ou élévation d'accès
+// (étapes clés de Storm-0501). Source : journal d'activité (table AzureActivity).
+AzureActivity
+| where OperationNameValue in~ (
+    "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE",
+    "MICROSOFT.AUTHORIZATION/ELEVATEACCESS/ACTION")
+| where ActivityStatusValue in~ ("Success", "Succeeded")
+| project TimeGenerated, Caller, CallerIpAddress, OperationNameValue, ResourceGroup, _ResourceId
+| order by TimeGenerated desc

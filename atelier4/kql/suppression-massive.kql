@@ -1,0 +1,12 @@
+// INF250 · Atelier 4 · Règle Sentinel : suppression massive de blobs
+// Au moins 5 suppressions réussies en 5 minutes par le même appelant.
+// ATT&CK : tactique Impact, technique T1485 (Data Destruction).
+StorageBlobLogs
+| where OperationName == "DeleteBlob" and StatusText == "Success"
+| extend IPClient = tostring(split(CallerIpAddress, ":")[0]),
+         Compte = coalesce(RequesterUpn, RequesterObjectId, AuthenticationType)
+| summarize Suppressions = count(),
+            Fichiers = make_set(Uri, 20),
+            Debut = min(TimeGenerated), Fin = max(TimeGenerated)
+    by IPClient, Compte, AccountName, bin(TimeGenerated, 5m)
+| where Suppressions >= 5

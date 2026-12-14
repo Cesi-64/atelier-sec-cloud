@@ -1,0 +1,5 @@
+# Scanner IaC Checkov.
+# Après le premier test réussi, figez la version exacte :
+#   atelier3/.venv/bin/pip freeze | grep -i '^checkov==' > atelier3/checkov.lock
+# Le script scan.sh utilisera alors checkov.lock en priorité.
+checkov>=3.2,<4

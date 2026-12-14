@@ -1,0 +1,8 @@
+// INF250 · Atelier 4 · Enquête : chronologie complète des opérations sur le conteneur « factures »
+StorageBlobLogs
+| where TimeGenerated > ago(3h)
+| where Uri has "/factures/"
+| extend Fichier = tostring(split(ObjectKey, "/")[-1]),
+         IPClient = tostring(split(CallerIpAddress, ":")[0])
+| project TimeGenerated, OperationName, StatusText, Fichier, IPClient, RequesterUpn, AuthenticationType
+| order by TimeGenerated asc

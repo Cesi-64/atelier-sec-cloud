@@ -1,0 +1,15 @@
+site/
+.terraform/
+.terraform.lock.hcl.bak
+*.tfstate
+*.tfstate.*
+*.tfplan
+.env
+*.pem
+.venv/
+env/
+atelier3/rapports/
+atelier4/.etat/
+__pycache__/
+CLAUDE.md
+enseignant/

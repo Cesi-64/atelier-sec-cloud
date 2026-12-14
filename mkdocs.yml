@@ -1,0 +1,44 @@
+site_name: INF250 · Ateliers sécurité du cloud
+site_description: Sécurité du cloud — ateliers et démonstrations sur Azure (CESI, MICSI)
+docs_dir: docs
+theme:
+  name: material
+  language: fr
+  palette:
+    primary: indigo
+    accent: cyan
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+nav:
+  - Accueil: index.md
+  - "Jour 1 · ateliers papier":
+      - "Atelier 1 · Qui protège quoi ?": atelier1-responsabilite.md
+      - "Atelier 2 · Évaluer un fournisseur": atelier2-fournisseur.md
+  - "Jour 2 · démonstrations Azure":
+      - "Avant les démonstrations": preparation.md
+      - "Atelier 3 · Du code vulnérable au code conforme": atelier3-iac.md
+      - "Atelier 4 · Détecter, réagir, restaurer": atelier4-detection.md
+  - Annexes:
+      - Référentiels gratuits: annexes/referentiels.md
+      - Dépannage: annexes/depannage.md
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+extra_css:
+  - stylesheets/extra.css

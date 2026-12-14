@@ -1,0 +1,33 @@
+# Exemple de pipeline GitHub Actions : scan IaC à chaque pull request.
+# NON ACTIVÉ dans ce dépôt (il est hors de .github/workflows) : support de cours.
+#
+# Leçon du cas Trivy (mars 2026) : on épingle chaque action par le SHA COMPLET
+# d'un commit vérifié, jamais par un tag (un tag peut être déplacé).
+# Pour obtenir le SHA d'un tag que vous avez vérifié :
+#   git ls-remote https://github.com/actions/checkout refs/tags/<tag>
+# Remplacez chaque <SHA-…> ci-dessous avant usage.
+name: Scan IaC
+on:
+  pull_request:
+    paths: ["atelier3/terraform/**"]
+
+permissions:
+  contents: read          # jeton du pipeline : lecture seule
+  security-events: write  # pour publier le rapport SARIF
+
+jobs:
+  checkov:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@<SHA-COMPLET-VERIFIE>       # vX.Y.Z
+      - uses: actions/setup-python@<SHA-COMPLET-VERIFIE>   # vX.Y.Z
+        with:
+          python-version: "3.12"
+      - name: Checkov (version figée)
+        run: |
+          pip install -r atelier3/checkov.lock
+          checkov -d atelier3/terraform/corrige --framework terraform \
+                  -o sarif --output-file-path . --soft-fail
+      - uses: github/codeql-action/upload-sarif@<SHA-COMPLET-VERIFIE>  # vX.Y.Z
+        with:
+          sarif_file: results_sarif.sarif
