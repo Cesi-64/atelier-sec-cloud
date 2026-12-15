@@ -69,7 +69,7 @@ source scripts/env.sh
 bash atelier3/scripts/scan.sh vulnerable
 ```
 
-**Ce qu'on fait.** On analyse le code **sans rien déployer**. Checkov s'installe dans un environnement Python isolé (`atelier3/.venv`). Trivy doit être installé au préalable, dans une version vérifiée.
+**Ce qu'on fait.** On analyse le code **sans rien déployer**. Checkov s'installe dans un environnement Python isolé (`atelier3/.venv`). Trivy doit être installé au préalable, en **v0.69.3**, la version épinglée pour les ateliers : voir [Avant les démonstrations, « Installer les outils »](preparation.md#installer-les-outils).
 
 **Ce qu'on doit voir.** Une liste de contrôles en échec. Extrait typique de Checkov (les identifiants et les nombres exacts dépendent de la version) :
 
@@ -90,7 +90,7 @@ Trivy (`trivy config`) produit un tableau par fichier, avec une sévérité : CR
     Ils n'ont pas les mêmes règles. Checkov est très fourni sur Azure, et beaucoup de ses règles reprennent les CIS benchmarks. Trivy couvre aussi les images, les dépendances et les secrets. Un seul outil laisse toujours des angles morts.
 
 !!! danger "Le scanner lui-même est une cible"
-    `scan.sh` refuse Trivy **v0.69.4**, la version piégée de mars 2026. Dans un pipeline, on **épingle chaque action par SHA** : voir `atelier3/ci/github-actions-exemple.yml`.
+    `scan.sh` refuse Trivy **v0.69.4**, la version piégée de mars 2026, ainsi que les étiquettes Docker Hub piégées **0.69.5** et **0.69.6**. Dans un pipeline, on **épingle chaque action par SHA** : voir `atelier3/ci/github-actions-exemple.yml`.
 
 !!! question "Questions 2 et 3"
     2. Retrouvez-vous vos cinq erreurs dans les rapports ? Quelles erreurs les scanners trouvent-ils **en plus** ? Lesquelles **ratent**-ils ?

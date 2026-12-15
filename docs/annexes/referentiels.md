@@ -54,7 +54,7 @@ Tous les documents ci-dessous sont **gratuits**. Une inscription est parfois dem
 | ISO27k Toolkit | Modèles ISO 27001 : déclaration d'applicabilité (Excel), registre des risques, politiques | [iso27001security.com](https://www.iso27001security.com/html/toolkit.html) |
 | OWASP SAMM Toolbox | Auto-évaluation de la maturité du développement sécurisé (Excel) | [owaspsamm.org](https://owaspsamm.org/assessment/) |
 | Checkov | Scan d'IaC (atelier 3) | [checkov.io](https://www.checkov.io/) |
-| Trivy | Scan d'IaC, d'images et de secrets (atelier 3). **Éviter la v0.69.4** | [trivy.dev](https://trivy.dev/) |
+| Trivy | Scan d'IaC, d'images et de secrets (atelier 3). Version épinglée : **0.69.3**. Éviter les versions 0.69.4 à 0.69.6 | [trivy.dev](https://trivy.dev/) |
 
 ## Normes payantes (pour information)
 

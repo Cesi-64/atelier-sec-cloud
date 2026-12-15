@@ -21,7 +21,8 @@
 | `RequestDisallowedByPolicy` en appliquant la version **vulnérable** | Les politiques Deny sont déjà attribuées | Comportement attendu. Pour recommencer la démonstration depuis le début, nettoyez d'abord |
 | Les politiques ne refusent rien | Propagation de l'attribution (jusqu'à 30 minutes) | Attendre puis relancer `tester-politiques.sh` |
 | `defender.sh` ne renvoie rien | Évaluation Defender pas encore faite (jusqu'à 24 h) | Déployer la veille. Sinon, montrer le score de sécurité et la conformité réglementaire |
-| `scan.sh` s'arrête sur la version de Trivy | Trivy v0.69.4 installé (version compromise) | Désinstaller et installer une version vérifiée depuis le dépôt officiel |
+| `scan.sh` : `ensurepip is not available` ou `.venv/bin/pip: No such file` | Paquet `python3-venv` absent (Ubuntu, WSL) | `sudo apt-get install python3-venv`, puis supprimer le dossier incomplet avec `find atelier3/.venv -delete` et relancer |
+| `scan.sh` s'arrête sur la version de Trivy | Trivy 0.69.4, 0.69.5 ou 0.69.6 installé (versions compromises) | Désinstaller, installer la **v0.69.3** épinglée (voir Avant les démonstrations), puis changer les identifiants présents sur le poste (jetons GitHub, Azure, clés SSH) |
 
 ## Atelier 4
 
