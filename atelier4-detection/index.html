@@ -1,0 +1,1323 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Sécurité du cloud — ateliers et démonstrations sur Azure (CESI, MICSI)">
+      
+      
+      
+      
+        <link rel="prev" href="../atelier3-iac/">
+      
+      
+        <link rel="next" href="../annexes/referentiels/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Atelier 4 · Détecter, réagir, restaurer - INF250 · Ateliers sécurité du cloud</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#atelier-4-detecter-reagir-restaurer" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href=".." title="INF250 · Ateliers sécurité du cloud" class="md-header__button md-logo" aria-label="INF250 · Ateliers sécurité du cloud" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            INF250 · Ateliers sécurité du cloud
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Atelier 4 · Détecter, réagir, restaurer
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="INF250 · Ateliers sécurité du cloud" class="md-nav__button md-logo" aria-label="INF250 · Ateliers sécurité du cloud" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    INF250 · Ateliers sécurité du cloud
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 1 · ateliers papier
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 1 · ateliers papier
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atelier1-responsabilite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 1 · Qui protège quoi ?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atelier2-fournisseur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 2 · Évaluer un fournisseur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 2 · démonstrations Azure
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 2 · démonstrations Azure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preparation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avant les démonstrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atelier3-iac/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 3 · Du code vulnérable au code conforme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 4 · Détecter, réagir, restaurer
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 4 · Détecter, réagir, restaurer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les fichiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-preparer-la-veille-10-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Préparer (la veille, 10 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-journaliser-la-veille-5-min-puis-attendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Journaliser (la veille, 5 min, puis attendre)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-detecter-la-regle-kql-seance-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Détecter : la règle KQL (séance, 15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-reagir-le-playbook-seance-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Réagir : le playbook (séance, 15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-attaquer-la-simulation-seance-5-min-attente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Attaquer : la simulation (séance, 5 min + attente)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-restaurer-et-mesurer-seance-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Restaurer et mesurer (séance, 15 min)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Restaurer et mesurer (séance, 15 min)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#un-fichier-a-la-main-comprendre-le-versionnage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un fichier à la main : comprendre le versionnage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tout-le-compte-restauration-a-un-instant-donne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tout le compte : restauration à un instant donné
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nettoyage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nettoyage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quil-faut-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'il faut retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annexes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Annexes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/referentiels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Référentiels gratuits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/depannage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dépannage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les fichiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-preparer-la-veille-10-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Préparer (la veille, 10 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-journaliser-la-veille-5-min-puis-attendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Journaliser (la veille, 5 min, puis attendre)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-detecter-la-regle-kql-seance-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Détecter : la règle KQL (séance, 15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-reagir-le-playbook-seance-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Réagir : le playbook (séance, 15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-attaquer-la-simulation-seance-5-min-attente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Attaquer : la simulation (séance, 5 min + attente)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-restaurer-et-mesurer-seance-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Restaurer et mesurer (séance, 15 min)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Restaurer et mesurer (séance, 15 min)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#un-fichier-a-la-main-comprendre-le-versionnage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un fichier à la main : comprendre le versionnage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tout-le-compte-restauration-a-un-instant-donne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tout le compte : restauration à un instant donné
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nettoyage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nettoyage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quil-faut-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'il faut retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="atelier-4-detecter-reagir-restaurer">Atelier 4 · Détecter, réagir, restaurer<a class="headerlink" href="#atelier-4-detecter-reagir-restaurer" title="Permanent link">&para;</a></h1>
+<p><strong>Durée</strong> : 1 h 30 en séance (préparation la veille) · <strong>Format</strong> : démonstration commentée sur l'abonnement de l'enseignant · <strong>Coût</strong> : de quelques centimes à quelques euros · <strong>Cours</strong> : Jour 2, parties 5 et 6 « Superviser » et « Continuité et reprise »</p>
+<h2 id="objectifs">Objectifs<a class="headerlink" href="#objectifs" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Journaliser</strong> ce qui compte : le plan de données du stockage et le journal d'activité de l'abonnement.</li>
+<li><strong>Détecter</strong> avec une règle d'analyse <strong>KQL</strong> dans Microsoft Sentinel.</li>
+<li><strong>Réagir</strong> automatiquement avec un <strong>playbook</strong> Logic Apps.</li>
+<li><strong>Restaurer</strong> après une attaque simulée de type rançongiciel, et <strong>mesurer le RTO</strong>.</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+  ST["Compte de stockage&lt;br/&gt;versionnage + suppression réversible"] -- "journaux&lt;br/&gt;StorageBlobLogs" --&gt; LAW["Log Analytics"]
+  ACT["Journal d'activité&lt;br/&gt;de l'abonnement"] -- "AzureActivity" --&gt; LAW
+  LAW --&gt; SEN["Microsoft Sentinel&lt;br/&gt;règle KQL / 5 min"]
+  SEN -- incident --&gt; AR["Règle d'automatisation"]
+  AR --&gt; PB["Playbook Logic App&lt;br/&gt;commentaire + courriel"]
+  ATK["Attaque simulée"] -. écrase / supprime .-&gt; ST
+  ST -. "restauration&lt;br/&gt;à un instant donné" .-&gt; ST</code></pre>
+<h2 id="les-fichiers">Les fichiers<a class="headerlink" href="#les-fichiers" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>atelier4/scripts/01-preparer.sh</code></td>
+<td>Groupe, espace Log Analytics, activation de Sentinel, compte de stockage protégé</td>
+</tr>
+<tr>
+<td><code>atelier4/scripts/02-journaux.sh</code></td>
+<td>Paramètres de diagnostic du stockage et de l'abonnement, dépôt de 20 factures</td>
+</tr>
+<tr>
+<td><code>atelier4/scripts/03-regle.sh</code></td>
+<td>Crée la règle d'analyse Sentinel à partir de <code>kql/suppression-massive.kql</code></td>
+</tr>
+<tr>
+<td><code>atelier4/scripts/04-droits-playbook.sh</code></td>
+<td>Donne au playbook et à Sentinel les rôles nécessaires</td>
+</tr>
+<tr>
+<td><code>atelier4/scripts/05-attaque.sh</code></td>
+<td><strong>Simulation</strong> : écrase 10 fichiers, en supprime 10, dépose une « demande de rançon »</td>
+</tr>
+<tr>
+<td><code>atelier4/scripts/06-restaurer.sh</code></td>
+<td>État, versions, restauration fichier par fichier ou complète, mesure du RTO</td>
+</tr>
+<tr>
+<td><code>atelier4/scripts/99-nettoyage.sh</code></td>
+<td>Supprime tout, y compris le paramètre de diagnostic de l'abonnement</td>
+</tr>
+<tr>
+<td><code>atelier4/kql/</code></td>
+<td>La règle et quatre requêtes d'enquête ou d'exercice</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Les scripts nécessitent bash</p>
+<p>Ils tournent sous Linux, macOS, WSL ou <strong>Azure Cloud Shell</strong>. Cloud Shell est l'option la plus simple : Azure CLI, <code>jq</code> et <code>python3</code> y sont déjà installés.</p>
+</div>
+<h2 id="1-preparer-la-veille-10-min">1. Préparer (la veille, 10 min)<a class="headerlink" href="#1-preparer-la-veille-10-min" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>scripts/env.sh
+bash<span class="w"> </span>atelier4/scripts/01-preparer.sh
+</code></pre></div>
+<p><strong>Ce qu'on fait.</strong> Le script crée :</p>
+<ul>
+<li>l'espace de travail <strong>Log Analytics</strong> <code>law-inf250-a4</code>, sur lequel il active <strong>Microsoft Sentinel</strong> ;</li>
+<li>un <strong>compte de stockage</strong> déjà durci (TLS 1.2, sans accès public, sans clé partagée), avec les protections du PRA :<ul>
+<li><strong>versionnage</strong> des blobs ;</li>
+<li><strong>flux de modifications</strong> (change feed) ;</li>
+<li><strong>suppression réversible</strong> des blobs et des conteneurs (7 jours) ;</li>
+<li><strong>restauration à un instant donné</strong> (6 jours, obligatoirement moins que la suppression réversible).</li>
+</ul>
+</li>
+</ul>
+<p><strong>Ce qu'on doit voir.</strong></p>
+<div class="highlight"><pre><span></span><code>== Activation de Microsoft Sentinel sur l'espace ==
+✔ Sentinel activé
+== Compte de stockage avec protections anti-destruction ==
+✔ stinf250a4xxxxxx
+✔ Versionnage, flux de modifications, suppression réversible (7 j), restauration à un instant donné (6 j)
+✔ Storage Blob Data Contributor
+</code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Question 1</p>
+<p>Le versionnage et la restauration à un instant donné coûtent du stockage supplémentaire. Pour Verdalis, sur quelles données les activer en priorité ? Reliez votre réponse au <strong>RPO</strong>.</p>
+</div>
+<h2 id="2-journaliser-la-veille-5-min-puis-attendre">2. Journaliser (la veille, 5 min, puis attendre)<a class="headerlink" href="#2-journaliser-la-veille-5-min-puis-attendre" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>atelier4/scripts/02-journaux.sh
+</code></pre></div>
+<p><strong>Ce qu'on fait.</strong> On crée deux paramètres de diagnostic :</p>
+<ul>
+<li><code>diag-blob</code> : envoie les lectures, écritures et suppressions de blobs vers la table <strong>StorageBlobLogs</strong> ;</li>
+<li><code>diag-inf250-activite</code> : envoie le <strong>journal d'activité de l'abonnement</strong> vers la table <strong>AzureActivity</strong>.</li>
+</ul>
+<p>On dépose ensuite 20 factures de référence.</p>
+<div class="admonition warning">
+<p class="admonition-title">Sans ce paramètre, aucune trace</p>
+<p>Par défaut, <strong>aucun</strong> journal de lecture ou de suppression de blob n'existe. Si Verdalis subit une fuite sans ce paramètre, elle ne pourra jamais dire <strong>quels fichiers</strong> ont été lus, ni <strong>par qui</strong>. Le journal d'activité, lui, ne trace que le plan de contrôle.</p>
+</div>
+<p><strong>Ce qu'on doit voir</strong> (après 5 à 15 minutes), dans le portail : <strong>Log Analytics › law-inf250-a4 › Journaux</strong>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">StorageBlobLogs</span>
+<span class="p">|</span><span class="w"> </span><span class="k">summarize</span><span class="w"> </span><span class="n">operations</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">count</span><span class="p">()</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">OperationName</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>OperationName        operations
+PutBlob              20
+CreateContainer      1
+GetBlobServiceProperties …
+</code></pre></div>
+<h2 id="3-detecter-la-regle-kql-seance-15-min">3. Détecter : la règle KQL (séance, 15 min)<a class="headerlink" href="#3-detecter-la-regle-kql-seance-15-min" title="Permanent link">&para;</a></h2>
+<p>Commencez par lire la règle en séance, ligne par ligne : <code>atelier4/kql/suppression-massive.kql</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">StorageBlobLogs</span>
+<span class="p">|</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">OperationName</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="s">"DeleteBlob"</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">StatusText</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="s">"Success"</span>
+<span class="p">|</span><span class="w"> </span><span class="k">extend</span><span class="w"> </span><span class="n">IPClient</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">tostring</span><span class="p">(</span><span class="n">split</span><span class="p">(</span><span class="n">CallerIpAddress</span><span class="p">,</span><span class="w"> </span><span class="s">":"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]),</span>
+<span class="w">         </span><span class="n">Compte</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">coalesce</span><span class="p">(</span><span class="n">RequesterUpn</span><span class="p">,</span><span class="w"> </span><span class="n">RequesterObjectId</span><span class="p">,</span><span class="w"> </span><span class="n">AuthenticationType</span><span class="p">)</span>
+<span class="p">|</span><span class="w"> </span><span class="k">summarize</span><span class="w"> </span><span class="n">Suppressions</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">count</span><span class="p">(),</span>
+<span class="w">            </span><span class="n">Fichiers</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">make_set</span><span class="p">(</span><span class="n">Uri</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">),</span>
+<span class="w">            </span><span class="n">Debut</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">min</span><span class="p">(</span><span class="n">TimeGenerated</span><span class="p">),</span><span class="w"> </span><span class="n">Fin</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">max</span><span class="p">(</span><span class="n">TimeGenerated</span><span class="p">)</span>
+<span class="w">    </span><span class="k">by</span><span class="w"> </span><span class="n">IPClient</span><span class="p">,</span><span class="w"> </span><span class="n">Compte</span><span class="p">,</span><span class="w"> </span><span class="n">AccountName</span><span class="p">,</span><span class="w"> </span><span class="n">bin</span><span class="p">(</span><span class="n">TimeGenerated</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="n">m</span><span class="p">)</span>
+<span class="p">|</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">Suppressions</span><span class="w"> </span><span class="p">&gt;=</span><span class="w"> </span><span class="mi">5</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>atelier4/scripts/03-regle.sh
+</code></pre></div>
+<p><strong>Ce qu'on fait.</strong> Le script vérifie que la table existe : sinon, Sentinel refuserait la requête. Il crée ensuite une <strong>règle planifiée</strong> avec les paramètres suivants :</p>
+<ul>
+<li>exécution toutes les <strong>5 minutes</strong>, sur la <strong>dernière heure</strong> ;</li>
+<li>sévérité <strong>High</strong> ;</li>
+<li>tactique ATT&amp;CK <strong>Impact</strong>, technique <strong>T1485</strong> ;</li>
+<li><strong>entités</strong> IP et compte ;</li>
+<li>création d'un <strong>incident</strong> à chaque déclenchement.</li>
+</ul>
+<p><strong>Ce qu'on doit voir</strong> : dans le <strong>portail Microsoft Defender</strong> (security.microsoft.com), la règle « INF250 · Suppression massive de blobs » est activée, sous <strong>Microsoft Sentinel › Configuration › Analytique</strong>.</p>
+<div class="admonition info">
+<p class="admonition-title">Portail Defender ou portail Azure ?</p>
+<p>Microsoft unifie Sentinel dans le <strong>portail Defender</strong>. L'expérience Sentinel du <strong>portail Azure prend fin le 31 mars 2027</strong>. Pour voir l'espace dans le portail Defender, il faut d'abord le connecter. Le chemin actuel est <strong>Paramètres › Microsoft Sentinel › Espaces de travail</strong>, mais les intitulés évoluent. D'ici le 31 mars 2027, les mêmes écrans existent aussi dans le portail Azure, sous <strong>Microsoft Sentinel › law-inf250-a4</strong>.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Question 2</p>
+<p>Pourquoi enlever le port de <code>CallerIpAddress</code> ? Que se passerait-il si on regroupait par <code>CallerIpAddress</code> brut ?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Question 3</p>
+<p>Le seuil est de 5 suppressions en 5 minutes. Proposez une méthode pour le régler en production, sans noyer l'équipe sous les <strong>faux positifs</strong>.</p>
+</div>
+<h2 id="4-reagir-le-playbook-seance-15-min">4. Réagir : le playbook (séance, 15 min)<a class="headerlink" href="#4-reagir-le-playbook-seance-15-min" title="Permanent link">&para;</a></h2>
+<p>Le playbook se construit <strong>dans le portail</strong>, parce que le concepteur visuel de Logic Apps est pédagogique : on y voit le déclencheur, les données de l'incident et les actions.</p>
+<p><strong>4.1 Créer la Logic App</strong></p>
+<ol>
+<li>Dans le portail Azure, ouvrez <strong>Créer une ressource › Logic App</strong>, puis choisissez le plan <strong>Consommation</strong>.</li>
+<li>Renseignez :<ul>
+<li>groupe de ressources : <code>rg-inf250-a4</code> ;</li>
+<li>nom : <code>la-inf250-notifier</code> ;</li>
+<li>région : celle de l'atelier.</li>
+</ul>
+</li>
+<li>Une fois la ressource créée, ouvrez <strong>Identité › Affectée par le système</strong> et passez l'état à <strong>Activé</strong>.</li>
+</ol>
+<p><strong>4.2 Donner les droits</strong></p>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>atelier4/scripts/04-droits-playbook.sh<span class="w"> </span>la-inf250-notifier
+</code></pre></div>
+<p>Le script attribue deux rôles sur le groupe :</p>
+<ul>
+<li>à l'identité managée de la Logic App : <strong>Microsoft Sentinel Responder</strong>, pour commenter l'incident ;</li>
+<li>au service Sentinel : <strong>Microsoft Sentinel Automation Contributor</strong>, pour qu'il puisse lancer le playbook.</li>
+</ul>
+<p><strong>4.3 Concevoir le flux</strong> (dans <strong>Concepteur d'application logique</strong>)</p>
+<ol>
+<li>Déclencheur : <strong>Microsoft Sentinel › Incident Microsoft Sentinel</strong>. Pour la connexion, choisissez <strong>Se connecter avec une identité managée</strong>.</li>
+<li>Action : <strong>Microsoft Sentinel › Ajouter un commentaire à l'incident (V3)</strong>.<ul>
+<li><em>ID ARM de l'incident</em> : contenu dynamique <strong>Incident ARM ID</strong> ;</li>
+<li><em>Message</em> : <code>Playbook INF250 : incident pris en charge à @{utcNow()}. À faire : 1) identifier le compte, 2) révoquer ses sessions, 3) restaurer (atelier 4, étape 6).</code></li>
+</ul>
+</li>
+<li>Action : <strong>Office 365 Outlook › Envoyer un e-mail (V2)</strong>, avec un compte Outlook.com si vous êtes sur un compte personnel.<ul>
+<li><em>À</em> : votre adresse ;</li>
+<li><em>Objet</em> : <code>[INF250] Incident Sentinel :</code> suivi de <strong>Incident Title</strong> ;</li>
+<li><em>Corps</em> : <strong>Severity</strong>, <strong>Incident URL</strong>.</li>
+</ul>
+</li>
+<li>Cliquez sur <strong>Enregistrer</strong>.</li>
+</ol>
+<p><strong>4.4 La règle d'automatisation</strong></p>
+<p>Dans <strong>Microsoft Sentinel › Configuration › Automatisation</strong>, cliquez sur <strong>Créer › Règle d'automatisation</strong> et renseignez :</p>
+<ul>
+<li>nom : <code>INF250 · notifier</code> ;</li>
+<li>déclencheur : <strong>Lors de la création d'un incident</strong> ;</li>
+<li>condition : <strong>Nom de la règle d'analyse</strong> contient <code>INF250</code> ;</li>
+<li>action : <strong>Exécuter un playbook</strong>, puis choisissez <code>la-inf250-notifier</code>.</li>
+</ul>
+<p>Si le playbook est grisé, utilisez <strong>Gérer les autorisations des playbooks</strong>, ou relancez le script de l'étape 4.2.</p>
+<div class="admonition warning">
+<p class="admonition-title">Notifier d'abord, contenir ensuite</p>
+<p>On pourrait ajouter une action qui <strong>désactive</strong> le compte de l'appelant dans Entra ID. On ne le fait pas ici. Une contention automatique sur un faux positif peut bloquer un administrateur en pleine intervention. On l'automatise une fois le taux de faux positifs mesuré.</p>
+</div>
+<h2 id="5-attaquer-la-simulation-seance-5-min-attente">5. Attaquer : la simulation (séance, 5 min + attente)<a class="headerlink" href="#5-attaquer-la-simulation-seance-5-min-attente" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>atelier4/scripts/05-attaque.sh
+</code></pre></div>
+<p><strong>Ce qu'on fait.</strong> Le script note l'heure de début de l'attaque (<strong>T0</strong>), puis :</p>
+<ul>
+<li>écrase <code>facture-01</code> à <code>facture-10</code> par du texte illisible (le « chiffrement ») ;</li>
+<li>supprime <code>facture-11</code> à <code>facture-20</code> ;</li>
+<li>dépose <code>LISEZ-MOI-RANCON.txt</code>.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Simulation, pas logiciel malveillant</p>
+<p>Le script n'utilise que des commandes Azure CLI légitimes, sur le compte de démonstration. C'est d'ailleurs le point clé du cas Storm-0501 : un rançongiciel cloud <strong>n'a pas besoin de logiciel malveillant</strong>. Les API du fournisseur et un compte trop puissant lui suffisent.</p>
+</div>
+<p><strong>Ce qu'on doit voir.</strong></p>
+<div class="highlight"><pre><span></span><code>T0 (début de l'attaque) : 2026-12-15T14:02:11Z
+== « Chiffrement » de facture-01 à facture-10 ==
+  écrasé : facture-01.txt
+  ...
+== Suppression de facture-11 à facture-20 ==
+  supprimé : facture-11.txt
+  ...
+✔ Attaque simulée de 2026-12-15T14:02:11Z à 2026-12-15T14:03:05Z
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>atelier4/scripts/06-restaurer.sh<span class="w"> </span>etat
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Fichier               Taille    Modifie
+--------------------  --------  -------------------------
+LISEZ-MOI-RANCON.txt  84        2026-12-15T14:03:04+00:00
+facture-01.txt        812       2026-12-15T14:02:14+00:00
+...                   (10 fichiers seulement, illisibles)
+</code></pre></div>
+<p><strong>Pendant l'attente (10 à 20 minutes)</strong>, enquêtez avec <code>atelier4/kql/chronologie.kql</code> dans <strong>Journaux</strong>. Vous voyez apparaître la séquence <code>PutBlob</code> × 10, <code>DeleteBlob</code> × 10, <code>PutBlob</code>, avec l'IP et l'identité de l'appelant.</p>
+<div class="admonition question">
+<p class="admonition-title">Question 4</p>
+<p>Lancez <code>atelier4/kql/ecrasement-massif.kql</code>. Pourquoi se déclenche-t-elle <strong>aussi</strong> sur le dépôt initial des 20 factures ? Proposez une amélioration de la requête.</p>
+</div>
+<p><strong>Ce qu'on doit voir ensuite</strong>, dans le portail Defender, sous <strong>Incidents et alertes › Incidents</strong> : un incident « INF250 · Suppression massive de blobs », de sévérité élevée, avec les entités <strong>IP</strong> et <strong>compte</strong>. Il porte un <strong>commentaire</strong> ajouté par le playbook, et un courriel est arrivé dans votre boîte.</p>
+<h2 id="6-restaurer-et-mesurer-seance-15-min">6. Restaurer et mesurer (séance, 15 min)<a class="headerlink" href="#6-restaurer-et-mesurer-seance-15-min" title="Permanent link">&para;</a></h2>
+<h3 id="un-fichier-a-la-main-comprendre-le-versionnage">Un fichier à la main : comprendre le versionnage<a class="headerlink" href="#un-fichier-a-la-main-comprendre-le-versionnage" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>atelier4/scripts/06-restaurer.sh<span class="w"> </span>versions<span class="w"> </span>facture-03.txt
+bash<span class="w"> </span>atelier4/scripts/06-restaurer.sh<span class="w"> </span>manuel<span class="w"> </span>facture-03.txt
+</code></pre></div>
+<p><strong>Ce qu'on doit voir</strong> : deux versions de <code>facture-03.txt</code>, l'originale et la « chiffrée », qui est la version courante. Après restauration, le contenu d'origine est revenu.</p>
+<div class="highlight"><pre><span></span><code>Contenu de la version 2026-12-14T18:41:07.1234567Z :
+Facture F2026-03
+Client : Coopérative du Lauragais
+Montant HT : 4217,00 EUR
+✔ facture-03.txt restauré depuis la version 2026-12-14T18:41:07.1234567Z
+</code></pre></div>
+<h3 id="tout-le-compte-restauration-a-un-instant-donne">Tout le compte : restauration à un instant donné<a class="headerlink" href="#tout-le-compte-restauration-a-un-instant-donne" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>atelier4/scripts/06-restaurer.sh<span class="w"> </span>instant
+bash<span class="w"> </span>atelier4/scripts/06-restaurer.sh<span class="w"> </span>etat
+bash<span class="w"> </span>atelier4/scripts/06-restaurer.sh<span class="w"> </span>mesure
+</code></pre></div>
+<p><strong>Ce qu'on fait.</strong> On remet tous les blobs du compte dans l'état où ils étaient à <strong>T0</strong> : les fichiers écrasés retrouvent leur contenu, les fichiers supprimés réapparaissent, la demande de rançon disparaît.</p>
+<p><strong>Ce qu'on doit voir.</strong></p>
+<div class="highlight"><pre><span></span><code>Restauration de TOUT le compte stinf250a4xxxxxx à l'état du 2026-12-15T14:02:11Z …
+Status    RestoreId ...
+Complete  …
+✔ Restauration terminée à 2026-12-15T14:31:40Z
+
+Début de l'attaque          : 2026-12-15T14:02:11Z
+Fin de l'attaque            : 2026-12-15T14:03:05Z
+Incident créé (détection)   : 2026-12-15T14:14:52Z  → délai de détection 12 min 41 s
+Restauration terminée       : 2026-12-15T14:31:40Z  → RTO mesuré 29 min 29 s
+</code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Question 5</p>
+<p>Décomposez le RTO mesuré : délai de <strong>détection</strong>, délai de <strong>décision</strong> humaine, durée de <strong>restauration</strong>. Lequel réduiriez-vous en premier, et comment ?</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Question 6</p>
+<p>Storm-0501 avait des droits <strong>Owner</strong>. Avec ces droits, aurait-il pu <strong>désactiver</strong> le versionnage et la suppression réversible avant d'attaquer ? Quelles protections du cours l'en auraient empêché (immuabilité verrouillée, MUA, alerte) ? Laquelle la règle <code>kql/diagnostic-desactive.kql</code> illustre-t-elle ?</p>
+</div>
+<h2 id="nettoyage">Nettoyage<a class="headerlink" href="#nettoyage" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>atelier4/scripts/99-nettoyage.sh
+</code></pre></div>
+<p>Le script supprime :</p>
+<ul>
+<li>le paramètre de diagnostic de l'<strong>abonnement</strong> : il ne disparaît <strong>pas</strong> avec le groupe ;</li>
+<li>le groupe, avec Sentinel, la Logic App et ses connexions, et le compte de stockage ;</li>
+<li>les fichiers d'état locaux.</li>
+</ul>
+<h2 id="ce-quil-faut-retenir">Ce qu'il faut retenir<a class="headerlink" href="#ce-quil-faut-retenir" title="Permanent link">&para;</a></h2>
+<ul>
+<li>On ne détecte que ce qu'on <strong>journalise</strong> : les journaux du plan de données s'<strong>activent</strong>.</li>
+<li>Une règle de détection, c'est une <strong>requête</strong>, un <strong>seuil</strong> et une <strong>fréquence</strong>. Le réglage se fait sur des données réelles.</li>
+<li>Le SOAR <strong>accélère</strong> la réponse. La contention automatique se décide avec prudence.</li>
+<li><strong>Versionnage</strong>, <strong>suppression réversible</strong> et <strong>restauration à un instant donné</strong> ramènent les données en minutes. Face à un attaquant Owner, il faut en plus l'<strong>immuabilité verrouillée</strong> et une <strong>autorisation multi-utilisateur</strong>.</li>
+<li>Le <strong>RTO</strong> se <strong>mesure</strong> en exercice : il ne se décrète pas.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

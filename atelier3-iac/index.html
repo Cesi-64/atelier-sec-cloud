@@ -1,0 +1,1408 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Sécurité du cloud — ateliers et démonstrations sur Azure (CESI, MICSI)">
+      
+      
+      
+      
+        <link rel="prev" href="../preparation/">
+      
+      
+        <link rel="next" href="../atelier4-detection/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Atelier 3 · Du code vulnérable au code conforme - INF250 · Ateliers sécurité du cloud</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#atelier-3-du-code-vulnerable-au-code-conforme" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href=".." title="INF250 · Ateliers sécurité du cloud" class="md-header__button md-logo" aria-label="INF250 · Ateliers sécurité du cloud" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            INF250 · Ateliers sécurité du cloud
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Atelier 3 · Du code vulnérable au code conforme
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="INF250 · Ateliers sécurité du cloud" class="md-nav__button md-logo" aria-label="INF250 · Ateliers sécurité du cloud" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    INF250 · Ateliers sécurité du cloud
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 1 · ateliers papier
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 1 · ateliers papier
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atelier1-responsabilite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 1 · Qui protège quoi ?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atelier2-fournisseur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 2 · Évaluer un fournisseur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 2 · démonstrations Azure
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 2 · démonstrations Azure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preparation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avant les démonstrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 3 · Du code vulnérable au code conforme
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 3 · Du code vulnérable au code conforme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quon-deploie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'on déploie
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-lire-le-code-10-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Lire le code (10 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-scanner-avant-de-deployer-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Scanner avant de déployer (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-deployer-le-code-vulnerable-10-min-idealement-la-veille" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Déployer le code vulnérable (10 min, idéalement la veille)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-ce-que-voit-azure-defender-for-cloud-et-azure-policy-20-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Ce que voit Azure : Defender for Cloud et Azure Policy (20 min)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Ce que voit Azure : Defender for Cloud et Azure Policy (20 min)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#defender-for-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Defender for Cloud
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#azure-policy-en-mode-deny" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Policy en mode Deny
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-corriger-rescanner-redeployer-20-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Corriger, rescanner, redéployer (20 min)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Corriger, rescanner, redéployer (20 min)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rescanner-la-version-corrigee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rescanner la version corrigée
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#redeployer-en-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Redéployer en place
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vérifier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nettoyage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nettoyage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quil-faut-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'il faut retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atelier4-detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 4 · Détecter, réagir, restaurer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annexes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Annexes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/referentiels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Référentiels gratuits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/depannage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dépannage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quon-deploie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'on déploie
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-lire-le-code-10-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Lire le code (10 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-scanner-avant-de-deployer-15-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Scanner avant de déployer (15 min)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-deployer-le-code-vulnerable-10-min-idealement-la-veille" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Déployer le code vulnérable (10 min, idéalement la veille)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-ce-que-voit-azure-defender-for-cloud-et-azure-policy-20-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Ce que voit Azure : Defender for Cloud et Azure Policy (20 min)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Ce que voit Azure : Defender for Cloud et Azure Policy (20 min)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#defender-for-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Defender for Cloud
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#azure-policy-en-mode-deny" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Policy en mode Deny
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-corriger-rescanner-redeployer-20-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Corriger, rescanner, redéployer (20 min)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Corriger, rescanner, redéployer (20 min)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rescanner-la-version-corrigee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rescanner la version corrigée
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#redeployer-en-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Redéployer en place
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vérifier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nettoyage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nettoyage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quil-faut-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'il faut retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="atelier-3-du-code-vulnerable-au-code-conforme">Atelier 3 · Du code vulnérable au code conforme<a class="headerlink" href="#atelier-3-du-code-vulnerable-au-code-conforme" title="Permanent link">&para;</a></h1>
+<p><strong>Durée</strong> : 1 h 30 en séance (déploiement initial la veille) · <strong>Format</strong> : démonstration commentée sur l'abonnement de l'enseignant · <strong>Coût</strong> : quelques centimes · <strong>Cours</strong> : Jour 2, partie 4 « La sécurité dans le code »</p>
+<h2 id="objectifs">Objectifs<a class="headerlink" href="#objectifs" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Lire du code Terraform et y <strong>repérer des erreurs de sécurité</strong>.</li>
+<li>Utiliser deux <strong>scanners d'IaC</strong> (Checkov, Trivy) et comparer leurs résultats.</li>
+<li>Voir les mêmes erreurs <strong>après déploiement</strong>, dans Defender for Cloud.</li>
+<li>Poser un <strong>garde-fou</strong> en production avec Azure Policy, en mode Deny.</li>
+<li>Corriger le code, <strong>rescanner</strong>, redéployer, et vérifier que l'exposition a disparu.</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+  C["Code vulnérable"] --&gt; S1["Scan&lt;br/&gt;Checkov + Trivy"]
+  S1 --&gt; D["Déploiement"]
+  D --&gt; DF["Defender for Cloud&lt;br/&gt;recommandations"]
+  DF --&gt; P["Azure Policy&lt;br/&gt;Deny"]
+  P --&gt; CC["Code corrigé"]
+  CC --&gt; S2["Rescan"]
+  S2 --&gt; D2["Redéploiement&lt;br/&gt;en place"]
+  D2 --&gt; V["Vérification&lt;br/&gt;accès anonyme refusé"]</code></pre>
+<h2 id="ce-quon-deploie">Ce qu'on déploie<a class="headerlink" href="#ce-quon-deploie" title="Permanent link">&para;</a></h2>
+<p>Une petite partie de l'infrastructure de Verdalis :</p>
+<ul>
+<li>un <strong>compte de stockage</strong> pour les exports commerciaux ;</li>
+<li>un <strong>réseau</strong> pour une future application ;</li>
+<li>un <strong>Key Vault</strong> pour le mot de passe de la base SQL.</li>
+</ul>
+<p>Il n'y a <strong>pas de VM</strong> : c'est inutile pour la démonstration, et cela évite tout coût horaire.</p>
+<table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>atelier3/terraform/vulnerable/</code></td>
+<td>Le code avec <strong>5 erreurs plantées</strong></td>
+</tr>
+<tr>
+<td><code>atelier3/terraform/corrige/</code></td>
+<td>Le même code corrigé, avec les <strong>mêmes adresses de ressources</strong> : Terraform corrige en place</td>
+</tr>
+<tr>
+<td><code>atelier3/scripts/scan.sh</code></td>
+<td>Lance Checkov et Trivy, enregistre les rapports dans <code>atelier3/rapports/</code></td>
+</tr>
+<tr>
+<td><code>atelier3/scripts/deployer.sh</code></td>
+<td>Copie une version dans <code>atelier3/.travail/</code>, puis <code>terraform plan</code> et <code>apply</code> (avec confirmation)</td>
+</tr>
+<tr>
+<td><code>atelier3/scripts/verifier.sh</code></td>
+<td>Dépose un fichier puis tente de le lire <strong>anonymement</strong> depuis Internet</td>
+</tr>
+<tr>
+<td><code>atelier3/scripts/defender.sh</code></td>
+<td>Liste les recommandations Defender for Cloud du groupe</td>
+</tr>
+<tr>
+<td><code>atelier3/scripts/politiques.sh</code></td>
+<td>Attribue deux Azure Policy intégrées en <strong>Deny</strong></td>
+</tr>
+<tr>
+<td><code>atelier3/scripts/tester-politiques.sh</code></td>
+<td>Tente de créer des ressources non conformes : elles doivent être refusées</td>
+</tr>
+<tr>
+<td><code>atelier3/scripts/nettoyage.sh</code></td>
+<td>Supprime tout</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-lire-le-code-10-min">1. Lire le code (10 min)<a class="headerlink" href="#1-lire-le-code-10-min" title="Permanent link">&para;</a></h2>
+<p>Ouvrez <code>atelier3/terraform/vulnerable/main.tf</code>. Les commentaires <code>ERREUR</code> sont là pour l'enseignant. <strong>Avant de les lire</strong>, cherchez vous-mêmes.</p>
+<div class="admonition question">
+<p class="admonition-title">Question 1</p>
+<p>Trouvez au moins <strong>cinq</strong> problèmes de sécurité dans ce code. Pour chacun, indiquez la menace du jour 1 qu'il favorise. Par exemple : mauvaise configuration, vol d'identité, rançongiciel.</p>
+</div>
+<details class="info">
+<summary>Indice</summary>
+<p>Regardez ces paramètres :</p>
+<ul>
+<li><code>min_tls_version</code>, <code>https_traffic_only_enabled</code>, <code>allow_nested_items_to_be_public</code>, <code>shared_access_key_enabled</code> ;</li>
+<li><code>container_access_type</code> ;</li>
+<li><code>source_address_prefix</code> ;</li>
+<li><code>purge_protection_enabled</code>, <code>enable_rbac_authorization</code> ;</li>
+<li>la valeur du secret.</li>
+</ul>
+<p>Puis demandez-vous ce qui <strong>manque</strong>.</p>
+</details>
+<h2 id="2-scanner-avant-de-deployer-15-min">2. Scanner avant de déployer (15 min)<a class="headerlink" href="#2-scanner-avant-de-deployer-15-min" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>scripts/env.sh
+bash<span class="w"> </span>atelier3/scripts/scan.sh<span class="w"> </span>vulnerable
+</code></pre></div>
+<p><strong>Ce qu'on fait.</strong> On analyse le code <strong>sans rien déployer</strong>. Checkov s'installe dans un environnement Python isolé (<code>atelier3/.venv</code>). Trivy doit être installé au préalable, en <strong>v0.69.3</strong>, la version épinglée pour les ateliers : voir <a href="../preparation/#installer-les-outils">Avant les démonstrations, « Installer les outils »</a>.</p>
+<p><strong>Ce qu'on doit voir.</strong> Une liste de contrôles en échec. Extrait typique de Checkov (les identifiants et les nombres exacts dépendent de la version) :</p>
+<div class="highlight"><pre><span></span><code>Check: CKV_AZURE_44: "Ensure Storage Account is using the latest version of TLS encryption"
+    FAILED for resource: azurerm_storage_account.data
+Check: CKV_AZURE_10: "Ensure that SSH access is restricted from the internet"
+    FAILED for resource: azurerm_network_security_group.app
+Check: CKV_AZURE_42: "Ensure the key vault is recoverable"
+    FAILED for resource: azurerm_key_vault.kv
+...
+Checkov : 2x contrôles réussis, 2x en échec
+</code></pre></div>
+<p>Trivy (<code>trivy config</code>) produit un tableau par fichier, avec une sévérité : CRITICAL, HIGH, MEDIUM ou LOW.</p>
+<div class="admonition info">
+<p class="admonition-title">Pourquoi deux scanners ?</p>
+<p>Ils n'ont pas les mêmes règles. Checkov est très fourni sur Azure, et beaucoup de ses règles reprennent les CIS benchmarks. Trivy couvre aussi les images, les dépendances et les secrets. Un seul outil laisse toujours des angles morts.</p>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">Le scanner lui-même est une cible</p>
+<p><code>scan.sh</code> refuse Trivy <strong>v0.69.4</strong>, la version piégée de mars 2026, ainsi que les étiquettes Docker Hub piégées <strong>0.69.5</strong> et <strong>0.69.6</strong>. Dans un pipeline, on <strong>épingle chaque action par SHA</strong> : voir <code>atelier3/ci/github-actions-exemple.yml</code>.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Questions 2 et 3</p>
+<ol>
+<li>Retrouvez-vous vos cinq erreurs dans les rapports ? Quelles erreurs les scanners trouvent-ils <strong>en plus</strong> ? Lesquelles <strong>ratent</strong>-ils ?</li>
+<li>Checkov signale aussi des contrôles que vous ne jugez pas prioritaires, par exemple la réplication géographique ou une clé client. Comment les traiter <strong>sans</strong> désactiver l'outil ?</li>
+</ol>
+</div>
+<h2 id="3-deployer-le-code-vulnerable-10-min-idealement-la-veille">3. Déployer le code vulnérable (10 min, idéalement la veille)<a class="headerlink" href="#3-deployer-le-code-vulnerable-10-min-idealement-la-veille" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>atelier3/scripts/deployer.sh<span class="w"> </span>vulnerable
+</code></pre></div>
+<p><strong>Ce qu'on fait.</strong> On copie le code dans <code>atelier3/.travail/</code>, puis on lance <code>terraform plan</code>, on confirme avec <code>oui</code>, et on lance <code>terraform apply</code>. L'état Terraform reste dans ce dossier, ce qui permettra de corriger <strong>en place</strong> à l'étape 6.</p>
+<p><strong>Ce qu'on doit voir.</strong></p>
+<div class="highlight"><pre><span></span><code>Plan: 10 to add, 0 to change, 0 to destroy.
+...
+Apply complete! Resources: 10 added, 0 changed, 0 destroyed.
+
+Outputs:
+key_vault = "kv-inf250-xxxxx"
+storage_account = "stinf250xxxxx"
+url_publique_exemple = "https://stinf250xxxxx.blob.core.windows.net/exports/tarifs-2026.csv"
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Si Azure refuse <code>TLS1_0</code></p>
+<p>Microsoft retire TLS 1.0 et 1.1 du stockage Azure. Si l'API refuse la valeur, relancez avec TLS 1.2 :</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>atelier3/.travail
+terraform<span class="w"> </span>apply<span class="w"> </span>-var<span class="w"> </span><span class="s2">"min_tls=TLS1_2"</span>
+</code></pre></div>
+<p>Ce refus est en soi un bon exemple : <strong>le fournisseur relève le niveau minimal</strong> pour tous ses clients. C'est sa part de la responsabilité partagée.</p>
+</div>
+<p>Démontrez ensuite l'exposition :</p>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>atelier3/scripts/verifier.sh
+</code></pre></div>
+<p><strong>Ce qu'on doit voir.</strong></p>
+<div class="highlight"><pre><span></span><code>== Lecture anonyme, sans aucune authentification ==
+curl https://stinf250xxxxx.blob.core.windows.net/exports/tarifs-2026.csv
+Code HTTP : 200
+⚠ Le fichier est lisible par N'IMPORTE QUI sur Internet :
+reference;designation;prix_achat;marge
+TRK-110;Tracteur 110 ch;61500;18%
+...
+Code HTTP sur http:// : 200 (200 = trafic en clair accepté)
+</code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Question 4</p>
+<p>Faites le lien avec l'incident de l'atelier 1 (le lien OneDrive « Tout le monde »). Quelle est la différence ? Lequel est le plus facile à découvrir pour un attaquant qui ne vous cible pas ?</p>
+</div>
+<h2 id="4-ce-que-voit-azure-defender-for-cloud-et-azure-policy-20-min">4. Ce que voit Azure : Defender for Cloud et Azure Policy (20 min)<a class="headerlink" href="#4-ce-que-voit-azure-defender-for-cloud-et-azure-policy-20-min" title="Permanent link">&para;</a></h2>
+<h3 id="defender-for-cloud">Defender for Cloud<a class="headerlink" href="#defender-for-cloud" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>atelier3/scripts/defender.sh
+</code></pre></div>
+<p>Ou dans le portail : <strong>Microsoft Defender for Cloud › Recommandations</strong>, filtre sur le groupe <code>rg-inf250-a3</code>.</p>
+<p><strong>Ce qu'on doit voir</strong> : des recommandations non satisfaites. Les libellés exacts évoluent, mais on doit retrouver par exemple :</p>
+<table>
+<thead>
+<tr>
+<th>Recommandation (libellé indicatif)</th>
+<th>Ressource</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Storage account public access should be disallowed</td>
+<td>stinf250xxxxx</td>
+</tr>
+<tr>
+<td>Storage accounts should restrict network access</td>
+<td>stinf250xxxxx</td>
+</tr>
+<tr>
+<td>Secure transfer to storage accounts should be enabled</td>
+<td>stinf250xxxxx</td>
+</tr>
+<tr>
+<td>Key vaults should have deletion protection enabled</td>
+<td>kv-inf250-xxxxx</td>
+</tr>
+<tr>
+<td>Azure Key Vault should have firewall enabled</td>
+<td>kv-inf250-xxxxx</td>
+</tr>
+<tr>
+<td>Diagnostic logs in Key Vault should be enabled</td>
+<td>kv-inf250-xxxxx</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Niveau gratuit</p>
+<p>Ces recommandations viennent de la <strong>gestion de posture de base</strong> (CSPM fondamental), gratuite et active par défaut. Elle évalue les ressources selon le <strong>Microsoft Cloud Security Benchmark</strong>. Aucun plan Defender payant n'est nécessaire pour cet atelier.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Délai d'évaluation</p>
+<p>Defender peut mettre <strong>jusqu'à 24 heures</strong> à évaluer de nouvelles ressources. C'est pour cela qu'on déploie la veille. Si la liste est vide en séance, montrez la page <strong>Conformité réglementaire</strong> et le <strong>score de sécurité</strong> de l'abonnement.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Question 5</p>
+<p>Comparez cette liste avec le rapport de Checkov. Quelles erreurs sont vues <strong>avant</strong> le déploiement, quelles erreurs <strong>après</strong>, et lesquelles les deux fois ? Pourquoi garder les deux niveaux de contrôle ?</p>
+</div>
+<h3 id="azure-policy-en-mode-deny">Azure Policy en mode Deny<a class="headerlink" href="#azure-policy-en-mode-deny" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>atelier3/scripts/politiques.sh<span class="w"> </span>Deny
+</code></pre></div>
+<p><strong>Ce qu'on fait.</strong> On attribue deux définitions <strong>intégrées</strong> sur le groupe :</p>
+<ul>
+<li><em>Storage account public access should be disallowed</em> ;</li>
+<li><em>Key vaults should have deletion protection enabled</em>.</li>
+</ul>
+<p>Le script retrouve chaque définition par son nom, affiche les effets autorisés, puis l'attribue avec l'effet <strong>Deny</strong>.</p>
+<p><strong>Ce qu'on doit voir.</strong></p>
+<div class="highlight"><pre><span></span><code>Définition : Storage account public access should be disallowed (4fa4b6c0-…)
+Effets autorisés : audit Audit deny Deny disabled Disabled
+✔ Attribuée en Deny : inf250-stockage-public
+...
+⚠ Une nouvelle attribution peut mettre jusqu'à 30 minutes à s'appliquer.
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Les ressources déjà déployées</p>
+<p>Une politique en Deny <strong>n'efface pas</strong> les ressources déjà non conformes. Elle les marque <strong>non conformes</strong> et <strong>refuse</strong> toute nouvelle création ou modification non conforme. Pour corriger l'existant, il faut le code corrigé, ou une tâche de correction (<em>remediation</em>) pour les effets DeployIfNotExists et Modify.</p>
+</div>
+<h2 id="5-corriger-rescanner-redeployer-20-min">5. Corriger, rescanner, redéployer (20 min)<a class="headerlink" href="#5-corriger-rescanner-redeployer-20-min" title="Permanent link">&para;</a></h2>
+<h3 id="rescanner-la-version-corrigee">Rescanner la version corrigée<a class="headerlink" href="#rescanner-la-version-corrigee" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>atelier3/scripts/scan.sh<span class="w"> </span>corrige
+</code></pre></div>
+<p><strong>Ce qu'on doit voir</strong> : beaucoup moins d'échecs. Il en <strong>reste</strong> quelques-uns, et c'est normal. Ce sont des choix documentés :</p>
+<ul>
+<li>pas de clé client (CMK) ;</li>
+<li>pas de réplication géographique ;</li>
+<li>accès réseau public filtré par IP plutôt que Private Endpoint.</li>
+</ul>
+<p>On en discute au lieu de les masquer.</p>
+<div class="admonition question">
+<p class="admonition-title">Question 6</p>
+<p>Pour chaque échec restant, faut-il <strong>corriger</strong>, <strong>accepter</strong> en le justifiant (annotation <code>#checkov:skip=…</code> avec une raison) ou <strong>transférer</strong> (contrat, assurance) ? Justifiez.</p>
+</div>
+<h3 id="redeployer-en-place">Redéployer en place<a class="headerlink" href="#redeployer-en-place" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>atelier3/scripts/deployer.sh<span class="w"> </span>corrige
+</code></pre></div>
+<p><strong>Ce qu'on fait.</strong> Le script :</p>
+<ol>
+<li>attribue à l'administrateur trois <strong>rôles sur le plan de données</strong> : Storage Blob Data Owner, Storage Queue Data Contributor et Key Vault Administrator, puis attend 90 secondes ;</li>
+<li>lance <code>terraform plan</code>, puis <code>apply</code>, avec l'IP du poste comme seule IP autorisée.</li>
+</ol>
+<div class="admonition info">
+<p class="admonition-title">Pourquoi Owner ne suffit plus</p>
+<p><strong>Owner</strong> donne tous les droits sur le <strong>plan de contrôle</strong> : créer, configurer, supprimer. Il ne donne <strong>pas</strong> le droit de lire un blob ou un secret, qui relève du <strong>plan de données</strong>. Tant que la clé partagée et les stratégies d'accès existaient, on contournait cette séparation. Une fois la clé désactivée et le Key Vault passé en RBAC, il faut des rôles de données explicites. C'est exactement l'effet recherché.</p>
+</div>
+<p><strong>Ce qu'on doit voir</strong> dans le plan :</p>
+<div class="highlight"><pre><span></span><code>  # azurerm_storage_account.data will be updated in-place
+      ~ allow_nested_items_to_be_public = true -&gt; false
+      ~ https_traffic_only_enabled      = false -&gt; true
+      ~ min_tls_version                 = "TLS1_0" -&gt; "TLS1_2"
+      ~ shared_access_key_enabled       = true -&gt; false
+      + network_rules { default_action = "Deny" ... }
+  # azurerm_storage_container.exports will be updated in-place
+      ~ container_access_type = "blob" -&gt; "private"
+  # azurerm_network_security_group.app will be updated in-place
+      - security_rule { name = "Allow-SSH-Internet" ... }
+  # azurerm_key_vault.kv will be updated in-place
+      ~ enable_rbac_authorization = false -&gt; true
+      ~ purge_protection_enabled  = false -&gt; true
+  # azurerm_key_vault_secret.sql will be updated in-place
+  + azurerm_log_analytics_workspace.law
+  + azurerm_monitor_diagnostic_setting.kv
+  + azurerm_monitor_diagnostic_setting.blob
+Plan: 4 to add, 7 to change, 0 to destroy.
+</code></pre></div>
+<p>Les 7 modifications incluent le groupe et le réseau virtuel : seule leur étiquette <code>version</code> change.</p>
+<div class="admonition danger">
+<p class="admonition-title">Protection contre la purge : irréversible</p>
+<p>Une fois activée, la protection contre la purge <strong>ne peut plus être désactivée</strong>. Après suppression, le coffre reste récupérable pendant 7 jours, sans possibilité de le purger. C'est ce qui aurait empêché Storm-0501 de détruire définitivement les clés.</p>
+</div>
+<h3 id="verifier">Vérifier<a class="headerlink" href="#verifier" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>atelier3/scripts/verifier.sh
+bash<span class="w"> </span>atelier3/scripts/tester-politiques.sh
+</code></pre></div>
+<p><strong>Ce qu'on doit voir.</strong></p>
+<div class="highlight"><pre><span></span><code>⚠ Dépôt par clé refusé : la clé partagée est désactivée (version corrigée)
+Code HTTP : 409
+✔ Accès anonyme refusé
+&lt;?xml ...&gt;&lt;Error&gt;&lt;Code&gt;PublicAccessNotPermitted&lt;/Code&gt;...
+Code HTTP sur http:// : 400 (200 = trafic en clair accepté)
+...
+RequestDisallowedByPolicy ...
+✔ Refusé par Azure Policy
+RequestDisallowedByPolicy ...
+✔ Refusé par Azure Policy
+</code></pre></div>
+<p>Selon le réseau d'où l'on teste, le code d'accès anonyme peut être <strong>403</strong> au lieu de 409 : c'est alors le pare-feu du compte qui refuse.</p>
+<div class="admonition question">
+<p class="admonition-title">Question 7</p>
+<p>Le secret n'est plus écrit dans le code. Est-il pour autant absent de <strong>tout</strong> fichier ? Ouvrez <code>atelier3/.travail/terraform.tfstate</code> et cherchez <code>sql-admin-password</code>. Qu'en concluez-vous sur le stockage de l'état Terraform ?</p>
+</div>
+<h2 id="nettoyage">Nettoyage<a class="headerlink" href="#nettoyage" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>atelier3/scripts/nettoyage.sh
+</code></pre></div>
+<p>Le script supprime le groupe de ressources, l'état Terraform local et les rapports. Le Key Vault reste <strong>7 jours</strong> en suppression réversible, sans coût. Il ne peut pas être purgé : c'est la protection contre la purge.</p>
+<h2 id="ce-quil-faut-retenir">Ce qu'il faut retenir<a class="headerlink" href="#ce-quil-faut-retenir" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Une erreur de configuration coûte <strong>moins cher</strong> à corriger dans le code qu'en production. Mais il faut <strong>aussi</strong> un contrôle en production : Azure Policy et Defender for Cloud.</li>
+<li>Les scanners trouvent beaucoup de choses. Il faut <strong>trier</strong> : corriger, accepter en le justifiant, ou transférer.</li>
+<li><strong>Plan de contrôle ≠ plan de données</strong> : un administrateur n'a pas besoin de lire les données qu'il administre.</li>
+<li>Les <strong>outils de sécurité</strong> font partie de la chaîne d'approvisionnement : on les épingle et on les vérifie.</li>
+<li>Le fichier d'<strong>état Terraform</strong> contient des secrets : il se stocke dans un backend chiffré, à accès restreint, jamais dans Git.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

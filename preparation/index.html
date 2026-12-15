@@ -1,0 +1,1198 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Sécurité du cloud — ateliers et démonstrations sur Azure (CESI, MICSI)">
+      
+      
+      
+      
+        <link rel="prev" href="../atelier2-fournisseur/">
+      
+      
+        <link rel="next" href="../atelier3-iac/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Avant les démonstrations - INF250 · Ateliers sécurité du cloud</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#avant-les-demonstrations" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href=".." title="INF250 · Ateliers sécurité du cloud" class="md-header__button md-logo" aria-label="INF250 · Ateliers sécurité du cloud" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            INF250 · Ateliers sécurité du cloud
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Avant les démonstrations
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="INF250 · Ateliers sécurité du cloud" class="md-nav__button md-logo" aria-label="INF250 · Ateliers sécurité du cloud" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    INF250 · Ateliers sécurité du cloud
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 1 · ateliers papier
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 1 · ateliers papier
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atelier1-responsabilite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 1 · Qui protège quoi ?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atelier2-fournisseur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 2 · Évaluer un fournisseur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 2 · démonstrations Azure
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 2 · démonstrations Azure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avant les démonstrations
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avant les démonstrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-le-compte-azure-a-utiliser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Le compte Azure à utiliser
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-les-outils-sur-le-poste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Les outils sur le poste
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Les outils sur le poste">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#installer-les-outils" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installer les outils
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-recuperer-le-depot-et-preparer-la-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Récupérer le dépôt et préparer la session
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-calendrier-conseille" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Calendrier conseillé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-couts-estimes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Coûts estimés
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-nettoyage-global" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Nettoyage global
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atelier3-iac/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 3 · Du code vulnérable au code conforme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atelier4-detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 4 · Détecter, réagir, restaurer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annexes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Annexes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/referentiels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Référentiels gratuits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annexes/depannage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dépannage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-le-compte-azure-a-utiliser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Le compte Azure à utiliser
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-les-outils-sur-le-poste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Les outils sur le poste
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Les outils sur le poste">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#installer-les-outils" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installer les outils
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-recuperer-le-depot-et-preparer-la-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Récupérer le dépôt et préparer la session
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-calendrier-conseille" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Calendrier conseillé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-couts-estimes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Coûts estimés
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-nettoyage-global" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Nettoyage global
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="avant-les-demonstrations">Avant les démonstrations<a class="headerlink" href="#avant-les-demonstrations" title="Permanent link">&para;</a></h1>
+<p><strong>Pour qui</strong> : l'enseignant, ou un étudiant qui rejoue les démonstrations sur son propre abonnement.
+<strong>Quand</strong> : la veille du jour 2, au moins pour l'atelier 3. Les deux ateliers ont un délai d'attente côté Azure : évaluation de Defender for Cloud, arrivée des journaux, activation de la restauration à un instant donné.</p>
+<h2 id="1-le-compte-azure-a-utiliser">1. Le compte Azure à utiliser<a class="headerlink" href="#1-le-compte-azure-a-utiliser" title="Permanent link">&para;</a></h2>
+<p>Il faut un abonnement où vous êtes <strong>Owner</strong>, ou bien <strong>Contributor</strong> et <strong>User Access Administrator</strong>. Pour l'atelier 4, il faut aussi pouvoir créer un <strong>paramètre de diagnostic au niveau de l'abonnement</strong>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Pourquoi pas le compte étudiant</p>
+<p>L'outil de comptes étudiants donne le rôle <strong>Contributor</strong> sur un seul groupe de ressources. Ce rôle ne permet ni d'attribuer un rôle, ni d'attribuer une Azure Policy, ni de configurer le journal d'activité de l'abonnement. Les démonstrations utilisent ces trois actions.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Abonnement personnel (Azure for Students, paiement à l'utilisation)</p>
+<ul>
+<li>Les démonstrations fonctionnent sur un abonnement personnel où vous êtes Owner.</li>
+<li>Vérifiez la <strong>liste des régions autorisées</strong> : Azure for Students limite parfois les régions. Si <code>francecentral</code> est refusée, faites <code>export LOC=&lt;région autorisée&gt;</code> avant <code>source scripts/env.sh</code>.</li>
+<li>L'essai gratuit de Microsoft Sentinel s'applique aux <strong>nouveaux</strong> espaces de travail Log Analytics. Vérifiez les conditions du moment sur la page de tarification de Sentinel.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">MFA obligatoire pour Azure CLI et Terraform</p>
+<p>Depuis le <strong>1er octobre 2025</strong>, Microsoft impose progressivement le MFA aux opérations de création, de modification et de suppression faites avec Azure CLI, PowerShell et les outils IaC. C'est la phase 2 du MFA obligatoire. Connectez-vous avec un compte protégé par MFA : <code>az login</code> ouvre le navigateur.</p>
+</div>
+<h2 id="2-les-outils-sur-le-poste">2. Les outils sur le poste<a class="headerlink" href="#2-les-outils-sur-le-poste" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Version</th>
+<th>Vérifier</th>
+<th>Rôle dans les ateliers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Azure CLI</td>
+<td><strong>2.90 ou plus</strong></td>
+<td><code>az version</code></td>
+<td>Toutes les commandes Azure</td>
+</tr>
+<tr>
+<td>Terraform</td>
+<td>1.9 ou plus</td>
+<td><code>terraform version</code></td>
+<td>Atelier 3 : déploiement</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.10 ou plus</td>
+<td><code>python3 --version</code></td>
+<td>Atelier 3 : Checkov</td>
+</tr>
+<tr>
+<td>Trivy</td>
+<td><strong>0.69.3</strong>, épinglée (jamais 0.69.4 à 0.69.6)</td>
+<td><code>trivy --version</code></td>
+<td>Atelier 3 : second scanner</td>
+</tr>
+<tr>
+<td><code>curl</code>, <code>jq</code></td>
+<td>toute version récente</td>
+<td><code>jq --version</code></td>
+<td>Scripts</td>
+</tr>
+</tbody>
+</table>
+<p>Pourquoi Azure CLI 2.90 ? Les versions récentes utilisent l'API Key Vault <strong>2026-02-01</strong>. Avec cette API, les nouveaux coffres ont le <strong>modèle d'accès Azure RBAC par défaut</strong>.</p>
+<div class="admonition danger">
+<p class="admonition-title">Installer Trivy proprement</p>
+<p>En mars 2026, le dépôt de Trivy a été compromis :</p>
+<ul>
+<li>le <strong>19 mars</strong>, une version piégée, la <strong>v0.69.4</strong>, a été publiée pendant environ 3 heures (CVE-2026-33634). Elle est passée par <strong>tous les canaux officiels</strong> : releases GitHub, dépôts de paquets <strong>deb et rpm</strong>, images GHCR, ECR Public et Docker Hub ;</li>
+<li>les <strong>22 et 23 mars</strong>, des images Docker Hub piégées ont été poussées sous les étiquettes <strong>0.69.5</strong> et <strong>0.69.6</strong>. Ces versions n'existent pas sur GitHub ;</li>
+<li>76 des 77 tags de l'action GitHub <code>trivy-action</code> et tous les tags de <code>setup-trivy</code> ont été réécrits vers du code malveillant. Les versions corrigées sont <code>trivy-action</code> <strong>0.35.0</strong> et <code>setup-trivy</code> <strong>0.2.6</strong>.</li>
+</ul>
+<p>Conséquence : <strong>le dépôt officiel n'est pas une garantie</strong>. Quiconque a installé ou mis à jour Trivy pendant ces fenêtres a reçu le code piégé. Il faut donc :</p>
+<ul>
+<li><strong>épingler</strong> une version précise, reconnue saine, au lieu de prendre « la dernière » ;</li>
+<li><strong>vérifier</strong> l'archive : somme de contrôle et, mieux, signature Sigstore ;</li>
+<li><strong>bloquer</strong> les mises à jour automatiques de l'outil.</li>
+</ul>
+<p>Le script <code>atelier3/scripts/scan.sh</code> refuse de s'exécuter avec les versions 0.69.4, 0.69.5 et 0.69.6. C'est la leçon du cours : <strong>on épingle et on vérifie ses outils de sécurité</strong>.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Pourquoi la v0.69.3 ?</p>
+<p>Les ateliers épinglent Trivy en <strong>v0.69.3</strong>. Quatre raisons :</p>
+<ol>
+<li><strong>C'est la dernière version publiée avant l'attaque.</strong> La version suivante est la v0.69.4 piégée du 19 mars 2026.</li>
+<li><strong>Elle ne peut pas avoir été modifiée après coup.</strong> Le projet a activé les <em>immutable releases</em> de GitHub le 3 mars 2026, avant de publier la v0.69.3. Le tag et les fichiers d'une telle release sont figés : même avec les identifiants volés du projet, l'attaquant ne pouvait pas remplacer son contenu. Il a dû publier une <strong>nouvelle</strong> version, la v0.69.4.</li>
+<li><strong>L'avis de sécurité officiel la déclare saine</strong> : <a href="https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23">GHSA-69fq-xp46-6x23</a>.</li>
+<li><strong>Elle est vérifiable.</strong> Ses fichiers ont une somme de contrôle et une signature Sigstore (signatures fournies depuis la v0.68.1).</li>
+</ol>
+<p>Le raisonnement compte plus que le numéro : on choisit une version <strong>dont on peut démontrer l'intégrité</strong>, pas la plus récente.</p>
+<p>La contrepartie : une version épinglée <strong>vieillit</strong>. Elle n'a pas les correctifs et les nouveautés des versions suivantes. Réévaluez ce choix avant chaque session du module. Pour passer à une version plus récente, lisez l'avis de sécurité, vérifiez la signature de la nouvelle release, puis changez le numéro dans cette page et dans <code>scan.sh</code> (variable <code>TRIVY_EPINGLE</code>).</p>
+</div>
+<h3 id="installer-les-outils">Installer les outils<a class="headerlink" href="#installer-les-outils" title="Permanent link">&para;</a></h3>
+<p>Les scripts sont écrits en <strong>bash</strong>. Sous Windows, travaillez dans <strong>WSL</strong> (Ubuntu) : <code>wsl --install</code> dans un PowerShell administrateur, puis suivez l'onglet Ubuntu.</p>
+<p>Préférez toujours les <strong>dépôts de paquets officiels</strong>, signés, aux commandes <code>curl … | bash</code>. Pour chaque outil, la procédure de référence est sur le site de l'éditeur :</p>
+<ul>
+<li>Azure CLI : learn.microsoft.com, page <em>Install the Azure CLI on Linux</em> ;</li>
+<li>Terraform : developer.hashicorp.com, page <em>Install Terraform</em> ;</li>
+<li>Trivy : trivy.dev, page <em>Installation</em>.</li>
+</ul>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Ubuntu / WSL</label><label for="__tabbed_1_2">macOS</label><label for="__tabbed_1_3">Trivy depuis une release</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><strong>Paquets de base</strong> (Python avec <code>venv</code>, <code>jq</code>, <code>curl</code>, <code>gpg</code>) :</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>python3<span class="w"> </span>python3-venv<span class="w"> </span>python3-pip<span class="w"> </span>jq<span class="w"> </span>curl<span class="w"> </span>gnupg<span class="w"> </span>lsb-release<span class="w"> </span>ca-certificates
+</code></pre></div>
+<p>Le paquet <code>python3-venv</code> est <strong>indispensable</strong> : sans lui, <code>scan.sh</code> ne peut pas créer l'environnement isolé de Checkov.</p>
+<p><strong>Azure CLI</strong> (dépôt Microsoft) :</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/etc/apt/keyrings
+curl<span class="w"> </span>-sLS<span class="w"> </span>https://packages.microsoft.com/keys/microsoft.asc<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>gpg<span class="w"> </span>--dearmor<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/apt/keyrings/microsoft.gpg<span class="w"> </span>&gt;<span class="w"> </span>/dev/null
+sudo<span class="w"> </span>chmod<span class="w"> </span>go+r<span class="w"> </span>/etc/apt/keyrings/microsoft.gpg
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Types: deb</span>
+<span class="s2">URIs: https://packages.microsoft.com/repos/azure-cli/</span>
+<span class="s2">Suites: </span><span class="k">$(</span>lsb_release<span class="w"> </span>-cs<span class="k">)</span>
+<span class="s2">Components: main</span>
+<span class="s2">Architectures: </span><span class="k">$(</span>dpkg<span class="w"> </span>--print-architecture<span class="k">)</span>
+<span class="s2">Signed-by: /etc/apt/keyrings/microsoft.gpg"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/apt/sources.list.d/azure-cli.sources
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>azure-cli
+</code></pre></div>
+<p><strong>Terraform</strong> (dépôt HashiCorp) :</p>
+<div class="highlight"><pre><span></span><code>wget<span class="w"> </span>-O<span class="w"> </span>-<span class="w"> </span>https://apt.releases.hashicorp.com/gpg<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>gpg<span class="w"> </span>--dearmor<span class="w"> </span>-o<span class="w"> </span>/usr/share/keyrings/hashicorp-archive-keyring.gpg
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"deb [arch=</span><span class="k">$(</span>dpkg<span class="w"> </span>--print-architecture<span class="k">)</span><span class="s2"> signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com </span><span class="k">$(</span>lsb_release<span class="w"> </span>-cs<span class="k">)</span><span class="s2"> main"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/apt/sources.list.d/hashicorp.list
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>terraform
+</code></pre></div>
+<p><strong>Trivy</strong> (dépôt Aqua Security), épinglé en <strong>0.69.3</strong>. Ce dépôt a distribué la v0.69.4 pendant la compromission : ne lancez jamais <code>apt-get install trivy</code> sans numéro de version. Si <code>apt-cache madison</code> ne propose pas la 0.69.3, utilisez l'onglet « Trivy depuis une release ».</p>
+<div class="highlight"><pre><span></span><code>wget<span class="w"> </span>-qO<span class="w"> </span>-<span class="w"> </span>https://aquasecurity.github.io/trivy-repo/deb/public.key<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>gpg<span class="w"> </span>--dearmor<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/usr/share/keyrings/trivy.gpg<span class="w"> </span>&gt;<span class="w"> </span>/dev/null
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb generic main"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/apt/sources.list.d/trivy.list
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+apt-cache<span class="w"> </span>madison<span class="w"> </span>trivy<span class="w">                 </span><span class="c1"># versions disponibles : 0.69.3 doit y figurer</span>
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span><span class="nv">trivy</span><span class="o">=</span><span class="m">0</span>.69.3<span class="w">    </span><span class="c1"># version épinglée</span>
+sudo<span class="w"> </span>apt-mark<span class="w"> </span>hold<span class="w"> </span>trivy<span class="w">                </span><span class="c1"># pas de mise à jour silencieuse</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Avec <a href="https://brew.sh">Homebrew</a> pour les outils, <strong>sauf Trivy</strong> :</p>
+<div class="highlight"><pre><span></span><code>brew<span class="w"> </span>update
+brew<span class="w"> </span>install<span class="w"> </span>azure-cli<span class="w"> </span>jq<span class="w"> </span>python
+brew<span class="w"> </span>tap<span class="w"> </span>hashicorp/tap
+brew<span class="w"> </span>install<span class="w"> </span>hashicorp/tap/terraform
+</code></pre></div>
+<p>Homebrew installe toujours la <strong>dernière</strong> version de Trivy : on ne peut pas y épingler la 0.69.3. Installez Trivy depuis la release (onglet « Trivy depuis une release »), avec l'archive macOS : <code>trivy_0.69.3_macOS-ARM64.tar.gz</code> (puces Apple) ou <code>trivy_0.69.3_macOS-64bit.tar.gz</code> (Intel).</p>
+</div>
+<div class="tabbed-block">
+<p>Sans dépôt de paquets, ou sous macOS : téléchargez l'archive <strong>et</strong> le fichier de sommes de contrôle de la release v0.69.3 sur la page GitHub <code>aquasecurity/trivy</code>, puis vérifiez avant d'installer :</p>
+<div class="highlight"><pre><span></span><code><span class="nv">V</span><span class="o">=</span><span class="m">0</span>.69.3
+<span class="nv">A</span><span class="o">=</span><span class="s2">"trivy_</span><span class="si">${</span><span class="nv">V</span><span class="si">}</span><span class="s2">_Linux-64bit.tar.gz"</span><span class="w">   </span><span class="c1"># macOS : trivy_${V}_macOS-ARM64.tar.gz ou trivy_${V}_macOS-64bit.tar.gz</span>
+curl<span class="w"> </span>-sLO<span class="w"> </span><span class="s2">"https://github.com/aquasecurity/trivy/releases/download/v</span><span class="si">${</span><span class="nv">V</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">A</span><span class="si">}</span><span class="s2">"</span>
+curl<span class="w"> </span>-sLO<span class="w"> </span><span class="s2">"https://github.com/aquasecurity/trivy/releases/download/v</span><span class="si">${</span><span class="nv">V</span><span class="si">}</span><span class="s2">/trivy_</span><span class="si">${</span><span class="nv">V</span><span class="si">}</span><span class="s2">_checksums.txt"</span>
+grep<span class="w"> </span><span class="s2">" </span><span class="si">${</span><span class="nv">A</span><span class="si">}</span><span class="s2">\$"</span><span class="w"> </span><span class="s2">"trivy_</span><span class="si">${</span><span class="nv">V</span><span class="si">}</span><span class="s2">_checksums.txt"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>shasum<span class="w"> </span>-a<span class="w"> </span><span class="m">256</span><span class="w"> </span>-c<span class="w"> </span>-<span class="w">   </span><span class="c1"># doit afficher : OK</span>
+tar<span class="w"> </span>-xzf<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">A</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>trivy
+sudo<span class="w"> </span>install<span class="w"> </span>-m<span class="w"> </span><span class="m">0755</span><span class="w"> </span>trivy<span class="w"> </span>/usr/local/bin/trivy
+trivy<span class="w"> </span>--version<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span><span class="w">          </span><span class="c1"># Version: 0.69.3</span>
+</code></pre></div>
+<p>La somme de contrôle prouve que l'archive n'a pas été altérée <strong>en route</strong>. Elle ne protège pas d'une release piégée <strong>à la source</strong>, comme la v0.69.4 : le fichier de sommes vient de la même release que l'archive. D'où l'importance de choisir une version <strong>reconnue saine</strong>, et pas simplement « la dernière ».</p>
+<p>Pour aller plus loin, vérifiez la <strong>signature Sigstore</strong>. Depuis la v0.68.1, chaque fichier d'une release GitHub a son paquet de signature. La signature prouve que l'archive a été produite par le pipeline officiel du projet. Attention : elle ne prouve pas que ce pipeline était sain. C'est pourquoi on combine la signature avec le choix d'une version reconnue saine. La commande <code>cosign verify-blob</code> est donnée sur la page <em>Signature verification</em> de trivy.dev.</p>
+</div>
+</div>
+</div>
+<p><strong>Checkov</strong> ne s'installe pas à la main. Au premier lancement, <code>atelier3/scripts/scan.sh</code> crée un environnement Python isolé (<code>atelier3/.venv</code>) et l'installe d'après <code>atelier3/requirements-scan.txt</code>, ou d'après <code>atelier3/checkov.lock</code> si la version a été figée.</p>
+<p><strong>Vérifier l'ensemble</strong> :</p>
+<div class="highlight"><pre><span></span><code>az<span class="w"> </span>version<span class="w"> </span>--query<span class="w"> </span><span class="s1">'"azure-cli"'</span><span class="w"> </span>-o<span class="w"> </span>tsv
+terraform<span class="w"> </span>version<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span>
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>--help<span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"venv OK"</span>
+trivy<span class="w"> </span>--version<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span>
+jq<span class="w"> </span>--version
+</code></pre></div>
+<p>Ce qu'on doit voir (les numéros dépendent de la date d'installation) :</p>
+<div class="highlight"><pre><span></span><code>2.9x.x
+Terraform v1.x.x
+venv OK
+Version: 0.69.3
+jq-1.x
+</code></pre></div>
+<h2 id="3-recuperer-le-depot-et-preparer-la-session">3. Récupérer le dépôt et préparer la session<a class="headerlink" href="#3-recuperer-le-depot-et-preparer-la-session" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>&lt;url-du-dépôt&gt;<span class="w"> </span>inf250-ateliers
+<span class="nb">cd</span><span class="w"> </span>inf250-ateliers
+az<span class="w"> </span>login
+az<span class="w"> </span>account<span class="w"> </span><span class="nb">set</span><span class="w"> </span>--subscription<span class="w"> </span><span class="s2">"&lt;nom ou id de l'abonnement de démonstration&gt;"</span>
+<span class="nb">source</span><span class="w"> </span>scripts/env.sh
+</code></pre></div>
+<p>Sortie attendue de <code>source scripts/env.sh</code> (valeurs propres à votre compte) :</p>
+<div class="highlight"><pre><span></span><code>Abonnement : Démo INF250 (xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)
+Compte     : prenom.nom@exemple.fr
+Région     : francecentral
+Groupes    : atelier 3 = rg-inf250-a3 · atelier 4 = rg-inf250-a4
+IP publique: 203.0.113.42
+</code></pre></div>
+<h2 id="4-calendrier-conseille">4. Calendrier conseillé<a class="headerlink" href="#4-calendrier-conseille" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Quand</th>
+<th>Quoi</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Veille, fin de journée</td>
+<td>Atelier 3, étapes 1 à 3 : scanner et <strong>déployer le code vulnérable</strong></td>
+<td>Defender for Cloud peut mettre <strong>jusqu'à 24 h</strong> à évaluer de nouvelles ressources</td>
+</tr>
+<tr>
+<td>Veille, fin de journée</td>
+<td>Atelier 4, étapes 1 et 2 : <strong>préparer et journaliser</strong></td>
+<td>La restauration à un instant donné ne peut pas revenir avant l'activation de sa politique. Les premiers journaux mettent quelques minutes à arriver</td>
+</tr>
+<tr>
+<td>Jour 2, matin</td>
+<td>Atelier 3 en séance : on montre le code et les scans, puis Defender, Policy et la correction</td>
+<td>Les recommandations sont déjà là</td>
+</tr>
+<tr>
+<td>Jour 2, après-midi</td>
+<td>Atelier 4 en séance, à partir de l'étape 3</td>
+<td>Règle, playbook, attaque simulée, restauration</td>
+</tr>
+<tr>
+<td>Jour 2, fin de journée</td>
+<td><strong>Nettoyage</strong> des deux ateliers</td>
+<td>Coûts et hygiène</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-couts-estimes">5. Coûts estimés<a class="headerlink" href="#5-couts-estimes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Atelier</th>
+<th>Ressources facturées</th>
+<th>Ordre de grandeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>Compte de stockage, Key Vault, VNet, NSG (pas de VM)</td>
+<td><strong>Quelques centimes</strong> sur 24 h</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Log Analytics (quelques Mo), Sentinel, Logic App (quelques exécutions), compte de stockage avec versionnage</td>
+<td><strong>Moins de quelques euros</strong>, souvent quelques centimes</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Ce qui peut coûter plus</p>
+<ul>
+<li>Activer un plan <strong>Defender payant</strong> (Defender for Storage, Defender for Servers) : ce n'est <strong>pas</strong> nécessaire. Les ateliers utilisent le niveau gratuit de Defender for Cloud.</li>
+<li>Laisser le paramètre de diagnostic de l'abonnement actif pendant des semaines : le volume reste faible, mais il s'accumule.</li>
+<li>Oublier le nettoyage. Créez un <strong>budget</strong> avec une alerte à 5 € sur l'abonnement de démonstration : c'est aussi une bonne pratique du cours.</li>
+</ul>
+</div>
+<h2 id="6-nettoyage-global">6. Nettoyage global<a class="headerlink" href="#6-nettoyage-global" title="Permanent link">&para;</a></h2>
+<p>Chaque atelier a son script de nettoyage. Pour tout supprimer d'un coup :</p>
+<div class="highlight"><pre><span></span><code><span class="nb">source</span><span class="w"> </span>scripts/env.sh
+bash<span class="w"> </span>atelier3/scripts/nettoyage.sh
+bash<span class="w"> </span>atelier4/scripts/99-nettoyage.sh
+</code></pre></div>
+<p>Voici ce qui <strong>reste</strong> après nettoyage, sans coût :</p>
+<ul>
+<li>le <strong>Key Vault</strong> de l'atelier 3, en suppression réversible pendant 7 jours : la protection contre la purge empêche de le purger, c'est voulu ;</li>
+<li>l'<strong>espace Log Analytics</strong> de l'atelier 4, en suppression réversible pendant 14 jours.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
